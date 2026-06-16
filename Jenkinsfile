@@ -18,10 +18,10 @@ pipeline {
         stage('Stop Existing Container') {
             steps {
                 script {
-                    // Stop and remove the old container if it exists so the port is free
+                    // In Windows Batch, "|| exit 0" tells Jenkins to keep going even if the container isn't found
                     bat """
-                    docker stop ${CONTAINER_NAME} || true
-                    docker rm ${CONTAINER_NAME} || true
+                    docker stop ${CONTAINER_NAME} || exit 0
+                    docker rm ${CONTAINER_NAME} || exit 0
                     """
                 }
             }
